@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Custom Scrollbar ===== */
+.scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 4px;
+}
+.dark .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #374151;
+}
+
+/* Main scrollable area */
+main::-webkit-scrollbar {
+    width: 6px;
+}
+main::-webkit-scrollbar-track {
+    background: transparent;
+}
+main::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 6px;
+}
+.dark main::-webkit-scrollbar-thumb {
+    background: #374151;
+}
+
+/* ===== Page Header (inside topbar) ===== */
+.page-header-title {
+    @apply text-base font-bold text-gray-900 dark:text-white leading-none;
+}
+.page-header-subtitle {
+    @apply text-xs text-gray-400 dark:text-gray-500 mt-0.5;
+}
+
+/* ===== Card base ===== */
+.card {
+    @apply bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm;
+}
+
+/* ===== Stat badge ===== */
+.stat-icon-wrap {
+    @apply w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0;
+}
+
+/* =====================================================================
+   Dark mode accent normalization
+   ---------------------------------------------------------------------
+   Banyak nilai/aksen di seluruh halaman memakai shade -600/-700/-800
+   (mis. text-blue-600, text-indigo-600) yang dirancang untuk latar
+   terang. Di dark mode shade itu terlalu gelap sehingga "menyatu" dengan
+   background. Lapisan ini menaikkan kecerahan teks aksen dan menggelapkan
+   isian badge -50/-100 secara global — satu tempat, berlaku semua halaman.
+   Hanya aktif saat .dark; mode terang tidak tersentuh. Warna netral
+   (gray/slate/zinc) sengaja TIDAK disentuh agar struktur UI tetap.
+   ===================================================================== */
+
+/* Teks aksen -600 -> lebih cerah (-400) */
+.dark .text-blue-600    { @apply text-blue-400; }
+.dark .text-indigo-600  { @apply text-indigo-400; }
+.dark .text-purple-600  { @apply text-purple-400; }
+.dark .text-violet-600  { @apply text-violet-400; }
+.dark .text-sky-600     { @apply text-sky-400; }
+.dark .text-cyan-600    { @apply text-cyan-400; }
+.dark .text-teal-600    { @apply text-teal-400; }
+.dark .text-emerald-600 { @apply text-emerald-400; }
+.dark .text-green-600   { @apply text-green-400; }
+.dark .text-lime-600    { @apply text-lime-400; }
+.dark .text-yellow-600  { @apply text-yellow-400; }
+.dark .text-amber-600   { @apply text-amber-400; }
+.dark .text-orange-600  { @apply text-orange-400; }
+.dark .text-red-600     { @apply text-red-400; }
+.dark .text-rose-600    { @apply text-rose-400; }
+.dark .text-pink-600    { @apply text-pink-400; }
+.dark .text-fuchsia-600 { @apply text-fuchsia-400; }
+.dark .text-primary-600 { @apply text-primary-400; }
+
+/* Teks aksen -700/-800 (umumnya teks badge / penekanan) -> -300 */
+.dark .text-blue-700,    .dark .text-blue-800    { @apply text-blue-300; }
+.dark .text-indigo-700,  .dark .text-indigo-800  { @apply text-indigo-300; }
+.dark .text-purple-700,  .dark .text-purple-800  { @apply text-purple-300; }
+.dark .text-violet-700,  .dark .text-violet-800  { @apply text-violet-300; }
+.dark .text-sky-700,     .dark .text-sky-800     { @apply text-sky-300; }
+.dark .text-cyan-700,    .dark .text-cyan-800    { @apply text-cyan-300; }
+.dark .text-teal-700,    .dark .text-teal-800    { @apply text-teal-300; }
+.dark .text-emerald-700, .dark .text-emerald-800 { @apply text-emerald-300; }
+.dark .text-green-700,   .dark .text-green-800   { @apply text-green-300; }
+.dark .text-lime-700,    .dark .text-lime-800    { @apply text-lime-300; }
+.dark .text-yellow-700,  .dark .text-yellow-800  { @apply text-yellow-300; }
+.dark .text-amber-700,   .dark .text-amber-800   { @apply text-amber-300; }
+.dark .text-orange-700,  .dark .text-orange-800  { @apply text-orange-300; }
+.dark .text-red-700,     .dark .text-red-800     { @apply text-red-300; }
+.dark .text-rose-700,    .dark .text-rose-800    { @apply text-rose-300; }
+.dark .text-pink-700,    .dark .text-pink-800    { @apply text-pink-300; }
+.dark .text-fuchsia-700, .dark .text-fuchsia-800 { @apply text-fuchsia-300; }
+.dark .text-primary-700, .dark .text-primary-800 { @apply text-primary-300; }
+
+/* Isian badge/pill aksen -50/-100 -> tint gelap transparan agar teks tetap terbaca */
+.dark .bg-blue-50,    .dark .bg-blue-100    { @apply bg-blue-500/15; }
+.dark .bg-indigo-50,  .dark .bg-indigo-100  { @apply bg-indigo-500/15; }
+.dark .bg-purple-50,  .dark .bg-purple-100  { @apply bg-purple-500/15; }
+.dark .bg-violet-50,  .dark .bg-violet-100  { @apply bg-violet-500/15; }
+.dark .bg-sky-50,     .dark .bg-sky-100     { @apply bg-sky-500/15; }
+.dark .bg-cyan-50,    .dark .bg-cyan-100    { @apply bg-cyan-500/15; }
+.dark .bg-teal-50,    .dark .bg-teal-100    { @apply bg-teal-500/15; }
+.dark .bg-emerald-50, .dark .bg-emerald-100 { @apply bg-emerald-500/15; }
+.dark .bg-green-50,   .dark .bg-green-100   { @apply bg-green-500/15; }
+.dark .bg-lime-50,    .dark .bg-lime-100    { @apply bg-lime-500/15; }
+.dark .bg-yellow-50,  .dark .bg-yellow-100  { @apply bg-yellow-500/15; }
+.dark .bg-amber-50,   .dark .bg-amber-100   { @apply bg-amber-500/15; }
+.dark .bg-orange-50,  .dark .bg-orange-100  { @apply bg-orange-500/15; }
+.dark .bg-red-50,     .dark .bg-red-100     { @apply bg-red-500/15; }
+.dark .bg-rose-50,    .dark .bg-rose-100    { @apply bg-rose-500/15; }
+.dark .bg-pink-50,    .dark .bg-pink-100    { @apply bg-pink-500/15; }
+.dark .bg-fuchsia-50, .dark .bg-fuchsia-100 { @apply bg-fuchsia-500/15; }
+.dark .bg-primary-50, .dark .bg-primary-100 { @apply bg-primary-500/15; }
